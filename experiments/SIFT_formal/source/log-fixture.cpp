@@ -1,0 +1,3 @@
+#include "buffered-log.h"
+#include <iostream>
+int main(int argc,char**argv){try{if(argc!=2)return 1;std::string out=argv[1];{buffered20m::File f(out+"/records.tsv");for(int i=0;i<10000;i++)f<<i<<'\t'<<"sample"<<'\n';f.close();}buffered20m::finish(out);for(auto&x:buffered20m::counts){auto&c=*x.second;if(c.errors||c.dropped_B||c.generated_B!=c.bytes)return 2;}{buffered20m::File bad("/dev/full");bad<<"intentional no-business output failure";bad.close();}auto c=buffered20m::counts.at("/dev/full");if(!c->errors||c->generated_B<=c->bytes)return 3;std::cout<<"normal generated=written, dropped0; /dev/full errors and unwritten detected\n";return 0;}catch(std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

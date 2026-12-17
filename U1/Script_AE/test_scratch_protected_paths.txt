@@ -1,0 +1,19 @@
+# Canonical paths frozen by gate-9 Task A. Any overlap in either direction is fatal.
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_p0_pristine_900k_baseline_build_20260902/baseline_index
+/home/hadoop/SPANN-source-pristine-u1/official_p0_index
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_p0_control_plane_formal_v12_20260902
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_scale_hdd_functional_random_100k_10k_probe_r24_20260901
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_scale_hdd_functional_random_100k_relative_stop_r28_20260901
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_p1_fixed_batch_curve_v2_20260903
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_p1_b512_slope_20260903
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_b512_100k_wall_probe_v2_20260904
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_internal_ablation_formal_recall_20260831
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_query_root_paper_ab_formal_fixed_20260803
+/home/hadoop/SPANN-source-pristine-u1/experiment_logs/20260728/raw/u1_p4b7_resume_consistency_20260904
+/home/hadoop/SPANN-source-pristine-u1/p4b29_append_after_commit_query_root_reachability
+/home/hadoop/p4b13_preexisting_snapshot_20260905
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_p4b32_closeout_20260905
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_p4b28_p4b31_readonly_audit_20260905
+/home/hadoop/SPANN-source-pristine-u1/raw/u1_p4b27_scope_audit_20260905
+/home/hadoop/SPANN-source-pristine-u1/raw/gate7_space_diagnosis_prereg_addendum_20260907
+/home/hadoop/SPANN-source-pristine-u1/raw/gate1_100k_formal_b512_i10k_20260906

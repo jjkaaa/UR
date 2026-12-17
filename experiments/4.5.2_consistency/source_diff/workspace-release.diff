@@ -1,0 +1,29 @@
+--- 
++++ 
+@@ -3590,7 +3590,7 @@
+                     if (!keys.empty() && pageCount + pages > workspace.m_diskRequests.size()) break;
+                     if (pages > workspace.m_diskRequests.size()) {
+                         coverage.reason = "posting_exceeds_production_workspace_route_" + std::to_string(routes[end].first);
+-                        if (workspace.m_callback) workspace.m_callback();
++                        workspace.Release();
+                         return ErrorCode::DiskIOFail;
+                     }
+                     keys.push_back(routes[end].second);
+@@ -3601,7 +3601,7 @@
+                 const auto ret = db->MultiGet(keys, &buffers, m_hardLatencyLimit, &workspace.m_diskRequests);
+                 if (ret != ErrorCode::Success || buffers.size() != keys.size()) {
+                     coverage.reason = "production_multiget_failed_route_" + std::to_string(routes[begin].first);
+-                    if (workspace.m_callback) workspace.m_callback();
++                    workspace.Release();
+                     return ErrorCode::DiskIOFail;
+                 }
+                 for (size_t i = begin; i < end; ++i) {
+@@ -3615,7 +3615,7 @@
+                 }
+                 begin = end;
+             }
+-            if (workspace.m_callback) workspace.m_callback();
++            workspace.Release();
+             coverage.reason = "complete";
+             return ErrorCode::Success;
+         }

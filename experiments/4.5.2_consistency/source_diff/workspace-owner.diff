@@ -1,0 +1,16 @@
+--- 
++++ 
+@@ -319,11 +319,8 @@
+         {
+             ExtraWorkSpace() {}
+ 
+-            ~ExtraWorkSpace() {
+-                if (m_callback) {
+-                    m_callback();
+-                }
+-            }
++            void Release() { std::function<void()> returnLease; returnLease.swap(m_callback); if(returnLease) returnLease(); }
++            ~ExtraWorkSpace() { Release(); }
+ 
+             ExtraWorkSpace(ExtraWorkSpace& other) {
+                 Initialize(other.m_deduper.MaxCheck(), other.m_deduper.HashTableExponent(), (int)other.m_pageBuffers.size(), (int)(other.m_pageBuffers[0].GetPageSize()), other.m_blockIO, other.m_enableDataCompression);

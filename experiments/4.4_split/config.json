@@ -1,0 +1,52 @@
+{
+  "mother": "/home/hadoop/SPANN-source-pristine-u1/official_p0_index",
+  "initial": 10000,
+  "updates": 4096,
+  "terminal": 14096,
+  "D": 100,
+  "type": "Int8",
+  "distance": "squared L2",
+  "order": [
+    "S-admission-pause",
+    "C-admission-open"
+  ],
+  "query_internal": 64,
+  "query_posting": 512,
+  "query_threads": 2,
+  "writer_threads": 2,
+  "native_insert_threads": 1,
+  "native_append_threads": 1,
+  "warmup_calls": 200,
+  "split_posting_limit": 256,
+  "split_buffer_limit": 64,
+  "force_single_cluster": true,
+  "coordinator_batch_max": 1,
+  "replica_count": 8,
+  "trace": "first8 perftest_addvector rows repeated512times; no ForceSplitForTesting calls",
+  "trace_justification": "old16 updates cannot fill320capacity from small mother; fixed4096 natural-update trace, same in both modes; not historical six runs",
+  "memory_max_B": 23622320128,
+  "swap_max_B": 0,
+  "cpu": "0-15",
+  "disk_guard_B": 30000000000,
+  "space_reserve_B": 8589934592,
+  "boot_id": "974902cf-4986-41f6-92d3-a45948a3084e",
+  "protocol_runtime_limit": null,
+  "old_figure14_retained": {
+    "mean_max_ms": [
+      1010.24,
+      51.4
+    ],
+    "mean_p99_ms": [
+      13.1,
+      36.78
+    ],
+    "runs_each": 3,
+    "not_recomputed_or_pooled_with_supplement": true
+  },
+  "recovered_ini": "/home/hadoop/u1_split44_backup_20261214/recovered/source-config/execution/S1/retired-indexloader.ini",
+  "resource_scope": "root supervisor, hadoop controller/native, sampler and file cache shared22GiB",
+  "startup_additional_budget_B": 25000000000,
+  "resource_log_allowance_B": 1073741824,
+  "group_round_minimum_additional_free_B": 8589934592,
+  "workspace_owner": "single-owner swap-clear before callback; sequential cross-thread destruction after join is supported; same-object concurrent Release unsupported"
+}

@@ -1,0 +1,74 @@
+--- R3/inc/Core/SPANN/IExtraSearcher.h
++++ R4/inc/Core/SPANN/IExtraSearcher.h
+@@ -20,6 +20,8 @@
+ #include <atomic>
+ #include <set>
+ #include <limits>
++
++extern "C" void split44_workspace_lease(const char*,const void*,int) __attribute__((weak));
+ 
+ #if defined(__GNUC__)
+ extern "C" void u1_append_admission_probe(const char*, const void*) __attribute__((weak));
+@@ -319,11 +321,15 @@
+         {
+             ExtraWorkSpace() {}
+ 
+-            ~ExtraWorkSpace() {
+-                if (m_callback) {
+-                    m_callback();
+-                }
+-            }
++            // The workspace alone owns its return callback. Transfer it out and
++            // clear ownership BEFORE invoking it, including early-return paths.
++            void Release() {
++                std::function<void()> returnLease;
++                returnLease.swap(m_callback);
++                if (returnLease) returnLease();
++            }
++
++            ~ExtraWorkSpace() { Release(); }
+ 
+             ExtraWorkSpace(ExtraWorkSpace& other) {
+                 Initialize(other.m_deduper.MaxCheck(), other.m_deduper.HashTableExponent(), (int)other.m_pageBuffers.size(), (int)(other.m_pageBuffers[0].GetPageSize()), other.m_blockIO, other.m_enableDataCompression);
+--- R3/inc/Core/SPANN/ExtraDynamicSearcher.h
++++ R4/inc/Core/SPANN/ExtraDynamicSearcher.h
+@@ -1825,9 +1825,11 @@
+                     return;
+                 }
+                 p_exWorkSpace->m_diskRequests[0].m_status = wid;
+-                p_exWorkSpace->m_callback = [m_freeWorkSpaceIds = m_freeWorkSpaceIds, wid] () {
++                p_exWorkSpace->m_callback = [m_freeWorkSpaceIds = m_freeWorkSpaceIds, wid, owner = p_exWorkSpace] () {
++                    if (split44_workspace_lease) split44_workspace_lease("release",owner,wid);
+                     if (m_freeWorkSpaceIds) m_freeWorkSpaceIds->push(wid);
+                 };
++                if (split44_workspace_lease) split44_workspace_lease("acquire",p_exWorkSpace,wid);
+             }
+         }
+ 
+@@ -3591,7 +3593,7 @@
+                     if (!keys.empty() && pageCount + pages > workspace.m_diskRequests.size()) break;
+                     if (pages > workspace.m_diskRequests.size()) {
+                         coverage.reason = "posting_exceeds_production_workspace_route_" + std::to_string(routes[end].first);
+-                        if (workspace.m_callback) workspace.m_callback();
++                        workspace.Release();
+                         return ErrorCode::DiskIOFail;
+                     }
+                     keys.push_back(routes[end].second);
+@@ -3602,7 +3604,7 @@
+                 const auto ret = db->MultiGet(keys, &buffers, m_hardLatencyLimit, &workspace.m_diskRequests);
+                 if (ret != ErrorCode::Success || buffers.size() != keys.size()) {
+                     coverage.reason = "production_multiget_failed_route_" + std::to_string(routes[begin].first);
+-                    if (workspace.m_callback) workspace.m_callback();
++                    workspace.Release();
+                     return ErrorCode::DiskIOFail;
+                 }
+                 for (size_t i = begin; i < end; ++i) {
+@@ -3616,7 +3618,7 @@
+                 }
+                 begin = end;
+             }
+-            if (workspace.m_callback) workspace.m_callback();
++            workspace.Release();
+             coverage.reason = "complete";
+             return ErrorCode::Success;
+         }

@@ -1,0 +1,4 @@
+#include "record-check.h"
+#include <array>
+#include <iostream>
+int main(){std::array<unsigned char,128>a{},b{};std::set<int>r1,r2;checkEffectiveRecord(3,10,a.data(),a.data(),r1,1,0);checkEffectiveRecord(3,10,a.data(),a.data(),r2,2,0);int detected=0;try{checkEffectiveRecord(3,10,a.data(),a.data(),r1,1,1);}catch(std::runtime_error&e){if(std::string(e.what()).find("DUPLICATE")!=std::string::npos)detected++;}b[57]=1;std::set<int>r3;try{checkEffectiveRecord(4,10,b.data(),a.data(),r3,3,0);}catch(std::runtime_error&e){if(std::string(e.what()).find("CONTENT_MISMATCH")!=std::string::npos)detected++;}std::set<int>r4;try{checkEffectiveRecord(10,10,a.data(),a.data(),r4,4,0);}catch(std::runtime_error&e){if(std::string(e.what()).find("OUT_OF_RANGE")!=std::string::npos)detected++;}if(detected!=3)return 1;std::cout<<"legal cross-posting replicas PASS; duplicate/bytes/bounds detected PASS\n";}

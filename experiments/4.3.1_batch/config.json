@@ -1,0 +1,111 @@
+{
+  "status": "FROZEN_NEW_MEASUREMENT_DRIVER_SAME_PRODUCTION_LIBRARY",
+  "client_threads": {
+    "insert_submitter": 1,
+    "query_loop": 1,
+    "meaning": "driver-side concurrent clients; separate from native worker pools"
+  },
+  "native_worker_pools_seen_in_accepted_992_ini": {
+    "InsertThreadNum": 6,
+    "SearchThreadNum": 2,
+    "AppendThreadNum": 2,
+    "ReassignThreadNum": 0,
+    "IOThreadsPerHandler": 4
+  },
+  "build_threads": {
+    "BuildHead.NumberOfThreads": 6,
+    "BuildSSDIndex.NumberOfThreads": 6,
+    "OMP_NUM_THREADS": 6
+  },
+  "update_coordinator": {
+    "client_window_global_inflight": 2048,
+    "max_touched_routes": 8192,
+    "max_batch_bytes": 67108864,
+    "max_queue_requests": 4096,
+    "fifo_record_budget": 4,
+    "max_wait_us": 2000,
+    "replica_count": 8,
+    "max_batch_updates_by_round": {
+      "128": 128,
+      "256": 256,
+      "512": 512,
+      "1024": 1024
+    }
+  },
+  "maintenance": {
+    "checkpoint_every_successful_updates": 10000,
+    "block_delta_compaction_bytes_per_route": 1048576,
+    "checkpoint_codec_mode": 1,
+    "enable_block_delta": true,
+    "enable_wal": false,
+    "disable_checkpoint": false,
+    "storage": "FILEIO",
+    "direct_io": false,
+    "automatic_reassign": false
+  },
+  "evidence": {
+    "latest_accepted_contract": "/home/hadoop/SPANN-source-pristine-u1/u1_batch1024_boundary992_20261126/frozen-formal-contract.json",
+    "parameter_audit": "/home/hadoop/SPANN-source-pristine-u1/u1_batch1024_boundary992_20261126/parameter-audit.md",
+    "accepted_completion": "/home/hadoop/SPANN-source-pristine-u1/u1_batch1024_boundary992_20261126/completion.json",
+    "ini_sample": "/home/hadoop/SPANN-source-pristine-u1/u1_batch1024_boundary992_20261126/execution/Boundary-b1024-r3/retained-index-small/indexloader.ini",
+    "driver_elf": "/home/hadoop/SPANN-source-pristine-u1/u1_batch1024_boundary992_20261126/source/bin/u1-driver987",
+    "driver_elf_status": "MISSING_FROM_SEALED_TREE; exact 992-run executable SHA unavailable"
+  },
+  "scope": "B256/512/1024 once serial100K; B128 evidence-only; no Split or5M",
+  "initial": 10000000,
+  "updates": 100000,
+  "terminal": 10100000,
+  "memory_max_B": 23622320128,
+  "swap_max_B": 0,
+  "cpu": "0-15",
+  "disk_guard_B": 30000000000,
+  "query_internal": 128,
+  "query_posting": 128,
+  "formal_enabled": true,
+  "quality_threshold": 0.98,
+  "query_contract": "/home/hadoop/u1_20m_input_retry_20261201/query-contract.json",
+  "mother": "/home/hadoop/u1_sift10m_build_run_20261210/index",
+  "source_append": "/home/hadoop/u1_20m_input_retry_20261201/inputs/sift1b_insert_10000000.u8bin",
+  "comparison_note": "UR22GiB; historical OdinANN20GiB",
+  "no_runtime_timeouts": true,
+  "batch_candidates": [
+    256,
+    512,
+    1024
+  ],
+  "boot_id": "974902cf-4986-41f6-92d3-a45948a3084e",
+  "inputs": {
+    "updates.u8bin": "/home/hadoop/u1_sift100k_probe_20261210/inputs/updates.u8bin",
+    "queries.bin": "/home/hadoop/u1_sift100k_probe_20261210/inputs/queries.bin",
+    "warmup.bin": "/home/hadoop/u1_sift100k_probe_20261210/inputs/warmup.bin",
+    "initial-source.tsv": "/home/hadoop/u1_sift100k_probe_20261210/inputs/initial-source.tsv"
+  },
+  "budget": {
+    "workcopy_B": 16599855104,
+    "growth_and_checkpoint_reserve_B": 3000000000,
+    "logs_statistics_reserve_B": 2147483648,
+    "additional_reopen_copy_B": 0,
+    "method": "independent process reopens same saved isolated work; one round at a time; observed growth not peak bound",
+    "additional_startup_budget_B": 21747338752
+  },
+  "query_contract_actual": {
+    "SearchInternalResultNum": 128,
+    "SearchPostingPageLimit": 128,
+    "warmup_API_calls": 100,
+    "initial_evaluation_queries": 1000,
+    "query_load": "single continuous closed-loop",
+    "reference_worker": "/home/hadoop/u1_sift100k_probe_20261210/worker.py",
+    "no_dynamic_recall": true
+  },
+  "root_metric_boundary": "root_begin_us after RootCommitGuard acquisition to root_end_us after directory publish and post-publish cleanup; separate root_commit_us scope includes lock acquisition",
+  "all_batch_candidates": [
+    128,
+    256,
+    512,
+    1024
+  ],
+  "B128_run": "/home/hadoop/u1_sift_batch4_20261214/rounds/B128",
+  "B128_supplementary_PASS": "/home/hadoop/u1_b128_logdiag_20261214/receipts/B128-supplementary-PASS.json",
+  "B128_summary": "/home/hadoop/u1_b128_logdiag_20261214/statistics/B128/round-summary.json",
+  "B128_recompute": "/home/hadoop/u1_sift_batch_resume_r2_20261215/reused-B128-analysis"
+}

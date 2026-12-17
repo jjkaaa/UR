@@ -1,0 +1,38 @@
+--- 
++++ 
+@@ -14,7 +14,19 @@
+  with(cwd/'stdout').open('x')as a,(cwd/'stderr').open('x')as b:
+   p=subprocess.Popen(cmd,cwd=cwd,stdout=a,stderr=b,env=env,user=1000,group=1000,extra_groups=[1000]);err=None
+   try:
+-   js(cwd/'native-start.json',{'pid':p.pid,'uid':1000,'argv':cmd,'cgroup':Path('/proc'/str(p.pid)/'cgroup').read_text(),'ns':begin})
++   procpath=Path('/proc')/str(p.pid)/'cgroup'
++   try:pc=procpath.read_text();cg_status='LIVE_READ'
++   except FileNotFoundError:
++    if p.poll()is None:raise
++    pc=None;cg_status='EXITED_BEFORE_PROC_READ'
++   js(cwd/'native-start.json',{'pid':p.pid,'uid':1000,'argv':cmd,'cgroup':pc,'cgroup_status':cg_status,'proc_path':str(procpath),'ns':begin})
++   if pc is not None:assert Path('/proc/self/cgroup').read_text()==pc,'process escaped service cgroup'
++   if label.startswith('stub-mode-'):
++    ready=out/'ready.json'
++    while not ready.exists():
++     if p.poll()is not None:raise RuntimeError('stub exited before ready')
++     time.sleep(.01)
++    js(out/'release.json',{'release_ns':time.monotonic_ns(),'pid':p.pid})
+    rc=p.wait()
+   except BaseException as e:
+    err=repr(e)
+@@ -30,8 +42,12 @@
+  expected=json.loads(Path('/home/hadoop/u1_batch_atomicity_20261216/mother-identity-readonly.json').read_text())['expected'];assert seal()==expected
+  assert shutil.disk_usage(P).free>=34000000000
+  build=json.loads((P/'receipts/FINAL_BUILD_PASS.json').read_text());assert build['status']=='FINAL_BUILD_IDENTITY_VALIDATED'and h(P/'bin/query-consistency')==build['ELF_SHA256']
+- # Same process launch/wait/receipt path, no index calls.
+- d=P/'runs/stub';d.mkdir();out=run('stub',['/bin/true'],d,os.environ.copy());assert json.loads((d/'native-exit.json').read_text())['native_exit']==0;js(P/'receipts/no-business-PASS.json',{'status':'PASS','index_calls':0,'same_launch_wait':True})
++ # Final launch/wait/receipt function, both mode argv layouts; no index calls.
++ for mode in ['positive','negative']:
++  d=P/'runs'/('stub-'+mode);d.mkdir()
++  out=run('stub-mode-'+mode,[PY,str(P/'tests/stub.py'),mode,'NO_INDEX',str(d/'output'),'NO_BASE','unused'],d,os.environ.copy())
++  events=json.loads((out/'events.json').read_text());assert [e['sequence']for e in events]==[1,2,3]and events[-1]['event']=='complete'and(out/'END').exists()
++ js(P/'receipts/no-business-PASS.json',{'status':'PASS','index_calls':0,'same_final_run_function':True,'modes':['positive','negative'],'ready_release_complete':True})
+  results=[]
+  for mode in ['positive','negative']:
+   d=P/'runs'/mode;d.mkdir();index=d/'index';shutil.copytree(M,index);assert {str(f.relative_to(index)):[f.stat().st_size,h(f)]for f in index.rglob('*')if f.is_file()}==expected

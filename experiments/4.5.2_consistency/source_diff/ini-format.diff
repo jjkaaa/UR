@@ -1,0 +1,11 @@
+--- 
++++ 
+@@ -55,7 +55,7 @@
+   config['Base']['IndexDirectory']=str(index)
+   values={'PersistentBufferPath':str(index),'TmpDir':str(d/'tmp'),'EnableBlockDelta':'true','BlockDeltaCompactionBytes':'1073741824','PostingPageLimit':'512','SearchPostingPageLimit':'512','SearchInternalResultNum':'64','DisableReassign':'true','AsyncAppendQueueSize':'4'}
+   for k,v in values.items():config['BuildSSDIndex'][k]=v
+-  with(index/'indexloader.ini').open('w')as f:config.write(f)
++  with(index/'indexloader.ini').open('w')as f:config.write(f,space_around_delimiters=False)
+   js(d/'config-differences.json',{'mother_values':original,'working_values':{sec:dict(config[sec])for sec in config.sections()}})
+   (d/'tmp').mkdir();subprocess.run(['chown','-R','hadoop:hadoop',str(d)],check=True)
+   env={**os.environ,'U1_EVIDENCE984':'1','U1_EXPECTED_METADATA_DATA':str(P/'inputs/metadata.bin'),'U1_EXPECTED_METADATA_INDEX':str(P/'inputs/metadataIndex.bin'),'SPTAG_QUERY_ROOT_CODEC_READ_VIEW':'1','OMP_NUM_THREADS':'6'}
